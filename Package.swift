@@ -1,5 +1,5 @@
 // swift-tools-version: 5.9
-// MediaNetFoxSDK — version 1.1.1
+// MediaNetFoxSDK — version 1.1.2
 //
 // Two-pin graph (repo split): MediaNetAdSDK from MediaNetAdSDK-dist, the
 // AdSDK-flavor renderer from ios-packages (renderer-only from 0.5.0). Both
@@ -19,15 +19,15 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/media-net/MediaNetAdSDK-dist", exact: "1.1.0"),
-        .package(url: "https://github.com/media-net/ios-packages", exact: "1.1.1"),
+        .package(url: "https://github.com/media-net/MediaNetAdSDK-dist", exact: "1.1.1"),
+        .package(url: "https://github.com/media-net/ios-packages", exact: "1.1.2"),
         .package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads", "12.3.0" ..< "13.0.0")
     ],
     targets: [
         .binaryTarget(
             name: "MediaNetFoxSDK",
-            url: "https://github.com/media-net/medianet-fox-sdk/releases/download/1.1.1/MediaNetFoxSDK.xcframework.zip",
-            checksum: "886ba3e55cc2fa35fccabdc35a4da90f619e9dda2800caa7b769cfb7a0a8b399"
+            url: "https://github.com/media-net/medianet-fox-sdk/releases/download/1.1.2/MediaNetFoxSDK.xcframework.zip",
+            checksum: "18ac71b0815908de9422fafd14980169ec3116f17789299f35d28921e7f7d6d4"
         ),
         .target(
             name: "MediaNetFoxSDKDeps",
