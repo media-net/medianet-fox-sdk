@@ -29,7 +29,7 @@ from [`ios-packages`](https://github.com/media-net/ios-packages)).
 ## Environment / constraints
 
 - iOS 16+ (above the renderer's iOS 14 floor and Combine's iOS 13; pinned for headroom).
-- Swift 5.9+, Xcode 15+.
+- Swift 5.9+, Xcode 26.6+.
 - All public callbacks are delivered on the **main thread**; the SDK confines its mutable state to the main queue.
 - `getAd(for:)` uses Combine.
 
@@ -48,8 +48,22 @@ pod 'MediaNetAdSDK',         :podspec => 'https://raw.githubusercontent.com/medi
 pod 'MNPrebidMobile',        :podspec => 'https://raw.githubusercontent.com/media-net/MediaNetAdSDK-dist/v1.1.1/MNPrebidMobile.podspec'
 pod 'MediaNetRendererAdSDK', :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/v1.1.2/MediaNetRendererAdSDK.podspec'
 pod 'MediaNetRendererCore',  :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/v1.1.2/MediaNetRendererCore.podspec'
+
+# Xcode 27 rejects deployment targets below iOS 15. Some of these pods declare
+# an older minimum, so raise them or the Pods project fails to build.
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
+  end
+end
 ```
 List all five: CocoaPods resolves any pod not named in your Podfile from Trunk, so leaving one out fails with `could not find compatible versions`. `Google-Mobile-Ads-SDK` and `OMSDK_Medianet` still come from Trunk.
+
+CocoaPods allows only one `post_install` block. If your Podfile already has one, move the loop above into it.
 
 ## iOS platform setup (host app)
 
